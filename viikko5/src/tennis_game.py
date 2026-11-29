@@ -1,55 +1,66 @@
 class TennisGame:
+    LOVE = 0
+    FIFTEEN = 1
+    THIRTY = 2
+    FORTY = 3
+
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
-        self.m_score1 = 0
-        self.m_score2 = 0
+        self.player1_score = 0
+        self.player2_score = 0
 
     def won_point(self, player_name):
         if player_name == "player1":
-            self.m_score1 = self.m_score1 + 1
+            self.player1_score = self.player1_score + 1
         else:
-            self.m_score2 = self.m_score2 + 1
+            self.player2_score = self.player2_score + 1
 
-    def get_score(self):
+    def get_equal_score(self):
+        if self.player1_score == self.LOVE:
+            return "Love-All"
+        elif self.player1_score == self.FIFTEEN:
+            return "Fifteen-All"
+        elif self.player1_score == self.THIRTY:
+            return "Thirty-All"
+        else:
+            return "Deuce"
+
+    def get_advantage_score(self):
+        score_difference = self.player1_score - self.player2_score
+
+        if score_difference == 1:
+            return "Advantage player1"
+        elif score_difference == -1:
+            return "Advantage player2"
+        elif score_difference >= 2:
+            return "Win for player1"
+        else:
+            return "Win for player2"
+
+    def get_regular_score(self):
         score = ""
-        temp_score = 0
+        for player_score in [self.player1_score, self.player2_score]:
+            if score:
+                score += "-"
 
-        if self.m_score1 == self.m_score2:
-            if self.m_score1 == 0:
-                score = "Love-All"
-            elif self.m_score1 == 1:
-                score = "Fifteen-All"
-            elif self.m_score1 == 2:
-                score = "Thirty-All"
-            else:
-                score = "Deuce"
-        elif self.m_score1 >= 4 or self.m_score2 >= 4:
-            minus_result = self.m_score1 - self. m_score2
-
-            if minus_result == 1:
-                score = "Advantage player1"
-            elif minus_result == -1:
-                score = "Advantage player2"
-            elif minus_result >= 2:
-                score = "Win for player1"
-            else:
-                score = "Win for player2"
-        else:
-            for i in range(1, 3):
-                if i == 1:
-                    temp_score = self.m_score1
-                else:
-                    score = score + "-"
-                    temp_score = self.m_score2
-
-                if temp_score == 0:
-                    score = score + "Love"
-                elif temp_score == 1:
-                    score = score + "Fifteen"
-                elif temp_score == 2:
-                    score = score + "Thirty"
-                elif temp_score == 3:
-                    score = score + "Forty"
+            if player_score == self.LOVE:
+                score += "Love"
+            elif player_score == self.FIFTEEN:
+                score += "Fifteen"
+            elif player_score == self.THIRTY:
+                score += "Thirty"
+            elif player_score == self.FORTY:
+                score += "Forty"
 
         return score
+
+
+    def get_score(self):
+        if self.player1_score == self.player2_score:
+            return self.get_equal_score()
+
+        if self.player1_score >= self.FORTY + 1 or self.player2_score >= self.FORTY + 1:
+            return self.get_advantage_score()
+
+        return self.get_regular_score()
